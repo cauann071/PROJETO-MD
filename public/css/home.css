@@ -1,0 +1,573 @@
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f9fafb;
+color:#111;
+}
+
+
+/* CONTAINER */
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+}
+
+
+/* HEADER */
+
+.header{
+background:white;
+box-shadow:0 2px 8px rgba(0,0,0,0.05);
+position:sticky;
+top:0;
+z-index:40;
+}
+
+.header-content{
+display:grid;
+grid-template-columns: auto 1fr auto;
+align-items:center;
+gap:30px;
+
+}
+
+.cep-box{
+display:flex;
+align-items:center;
+gap:6px;
+margin-left:10px;
+white-space:nowrap;
+}
+
+.logo{
+width:64px;
+height:64px;
+}
+
+.logo-container{
+display:flex;
+align-items:center;
+gap:12px;
+min-width:260px;
+}
+
+.site-title{
+font-size:28px;
+font-weight:bold;
+}
+
+
+/* NAV */
+
+.nav{
+display:flex;
+gap:24px;
+}
+
+.nav-link{
+text-decoration:none;
+color:#111;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav-link:hover{
+color:#7c3aed;
+}
+
+
+/* ICONES */
+
+.header-icons{
+display:flex;
+gap:16px;
+}
+
+.icon-btn{
+background:none;
+border:none;
+cursor:pointer;
+color:#374151;
+}
+
+
+/* HERO */
+
+.hero{
+background:linear-gradient(0deg,#ffffff,#5f029c);
+color:white;
+padding:200px 20px;
+text-align:center;
+}
+
+.hero-title{
+font-size:40px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.hero-subtitle{
+font-size:18px;
+margin-bottom:20px;
+}
+
+.hero-btn{
+display:inline-block;
+background:#5f029c;
+color:#ffffff;
+padding:12px 28px;
+border-radius:999px;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+
+.hero-btn:hover{
+background:#b05dfd;
+}
+
+
+/* SECTIONS */
+
+.section-title{
+font-size:32px;
+text-align:center;
+margin-bottom:40px;
+}
+
+.categorias{
+background:white;
+padding:60px 0;
+}
+
+.produtos{
+padding:60px 0;
+}
+
+
+/* CATEGORIAS */
+
+.categoria-list{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.categoria-btn{
+border:none;
+background:#e5e7eb;
+padding:10px 18px;
+border-radius:999px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.categoria-btn.active{
+background:#7c3aed;
+color:white;
+}
+
+.categoria-btn:hover{
+background:#d1d5db;
+}
+
+
+/* FOOTER */
+
+.footer{
+background:#030712;
+color:white;
+padding:60px 20px;
+text-align:center;
+}
+
+.footer-logo-area{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+margin-bottom:10px;
+flex-wrap:wrap;
+}
+
+.footer-text{
+color:#9ca3af;
+margin-bottom:20px;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.footer-link{
+text-decoration:none;
+color:white;
+}
+
+.footer-link:hover{
+text-decoration:underline;
+}
+
+.footer-copy{
+font-size:14px;
+color:#6b7280;
+}
+
+
+
+/* ============================= */
+/* RESPONSIVIDADE */
+/* ============================= */
+
+
+/* TABLET */
+
+@media (max-width: 900px){
+
+.site-title{
+font-size:22px;
+}
+
+.nav{
+gap:16px;
+}
+
+.hero-title{
+font-size:32px;
+}
+
+.hero-subtitle{
+font-size:16px;
+}
+
+.section-title{
+font-size:26px;
+}
+
+}
+
+
+/* CELULAR */
+
+@media (max-width: 768px){
+
+.header-content{
+flex-direction:column;
+gap:15px;
+}
+
+.nav{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.logo{
+width:52px;
+height:52px;
+}
+
+.hero{
+padding:60px 20px;
+}
+
+.hero-title{
+font-size:26px;
+}
+
+.hero-subtitle{
+font-size:15px;
+}
+
+.hero-btn{
+padding:10px 22px;
+font-size:14px;
+}
+
+.section-title{
+font-size:22px;
+}
+
+}
+
+
+/* CELULAR PEQUENO */
+
+@media (max-width: 480px){
+
+.site-title{
+font-size:18px;
+}
+
+.nav{
+flex-direction:column;
+align-items:center;
+gap:10px;
+}
+
+.hero-title{
+font-size:22px;
+}
+
+.hero-subtitle{
+font-size:14px;
+}
+
+.categoria-btn{
+font-size:14px;
+padding:8px 14px;
+}
+
+}
+
+/* ============================= */
+/* MODAL CEP */
+/* ============================= */
+
+/* fundo escuro */
+.overlay{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+
+  background:rgba(0,0,0,0.6);
+
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+}
+
+/* caixa branca do modal */
+.modal{
+  background:#ffffff;
+  padding:25px;
+  width:420px;
+  border-radius:10px;
+
+  position:relative;
+
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+}
+
+/* título */
+.modal h2{
+  margin-bottom:8px;
+  font-size:22px;
+}
+
+/* descrição */
+.modal p{
+  font-size:14px;
+  color:#555;
+}
+
+/* botão fechar */
+.fechar{
+  position:absolute;
+  right:15px;
+  top:10px;
+
+  font-size:22px;
+  cursor:pointer;
+  color:#555;
+
+  transition:0.2s;
+}
+
+.fechar:hover{
+  color:#7c3aed;
+}
+
+/* área input + botão */
+.cep-area{
+  display:flex;
+  margin-top:15px;
+}
+
+/* campo CEP */
+.cep-area input{
+  flex:1;
+  padding:12px;
+  border:2px solid #7c3aed;
+  border-radius:6px;
+  font-size:16px;
+}
+
+/* botão usar */
+.cep-area button{
+  margin-left:10px;
+
+  padding:12px 20px;
+
+  background:#7c3aed;
+  color:white;
+
+  border:none;
+  border-radius:6px;
+
+  cursor:pointer;
+
+  transition:0.2s;
+}
+
+.cep-area button:hover{
+  background:#5f029c;
+}
+
+/* link correios */
+.modal a{
+  display:inline-block;
+  margin-top:12px;
+
+  color:#7c3aed;
+  font-size:14px;
+
+  text-decoration:none;
+}
+
+.modal a:hover{
+  text-decoration:underline;
+}
+
+/* ============================= */
+/* CEP HEADER */
+/* ============================= */
+
+.cep-box{
+display:flex;
+align-items:center;
+gap:8px;
+
+padding:6px 12px;
+
+border:1px solid #e5e7eb;
+border-radius:8px;
+
+cursor:pointer;
+
+background:#fff;
+
+transition:0.2s;
+}
+
+.cep-box:hover{
+border-color:#7c3aed;
+background:#faf7ff;
+}
+
+.cep-icon{
+font-size:16px;
+}
+
+.cep-text{
+display:flex;
+flex-direction:column;
+line-height:1.1;
+}
+
+.cep-label{
+font-size:11px;
+color:#777;
+}
+
+.cep-value{
+font-size:14px;
+font-weight:600;
+color:#111;
+}
+
+/* BUSCA */
+
+/* BUSCA */
+
+.search-box{
+display:flex;
+align-items:center;
+
+border:1px solid #ddd;
+border-radius:8px;
+
+overflow:hidden;
+
+width:350px;
+background:white;
+}
+
+.search-box input{
+border:none;
+padding:10px;
+flex:1;
+outline:none;
+}
+
+.search-box button{
+border:none;
+background:#7c3aed;
+color:white;
+padding:10px 14px;
+cursor:pointer;
+}
+
+.search-box button:hover{
+background:#5f029c;
+}
+
+.logo-text{
+display:flex;
+flex-direction:column;
+}
+
+.cep-box{
+margin-top:4px;
+width:fit-content;
+}
+
+/* CEP NA HERO */
+
+.cep-hero{
+
+display:inline-flex;
+align-items:center;
+gap:10px;
+
+background:white;
+color:#111;
+
+padding:10px 16px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+margin-bottom:30px;
+
+box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+
+.cep-text{
+display:flex;
+flex-direction:column;
+font-size:14px;
+}
+
+.cep-label{
+font-size:12px;
+color:#666;
+}
